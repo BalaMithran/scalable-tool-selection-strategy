@@ -1,0 +1,197 @@
+{
+  "openapi": "3.0.0",
+  "info": { "title": "PayPal-style API", "version": "1.0.0" },
+  "paths": {
+    "/invoices": {
+      "post": {
+        "operationId": "create_invoice",
+        "summary": "Create a draft invoice",
+        "requestBody": { "content": { "application/json": { "schema": {
+          "type": "object",
+          "properties": {
+            "amount": { "type": "number" },
+            "currency": { "type": "string" },
+            "recipient": { "type": "string" }
+          },
+          "required": ["amount", "recipient"]
+        } } } }
+      },
+      "get": {
+        "operationId": "list_invoices",
+        "summary": "List invoices",
+        "parameters": [{ "name": "status", "in": "query", "schema": { "type": "string" } }]
+      }
+    },
+    "/invoices/{invoice_id}/send": {
+      "post": {
+        "operationId": "send_invoice",
+        "summary": "Send an invoice to the recipient",
+        "parameters": [{ "name": "invoice_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/invoices/{invoice_id}": {
+      "get": {
+        "operationId": "get_invoice",
+        "summary": "Get an invoice",
+        "parameters": [{ "name": "invoice_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      },
+      "put": {
+        "operationId": "update_invoice",
+        "summary": "Update a draft invoice",
+        "parameters": [{ "name": "invoice_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "schema": {
+          "type": "object", "properties": { "amount": { "type": "number" } } } } } }
+      },
+      "delete": {
+        "operationId": "delete_invoice",
+        "summary": "Delete a draft invoice",
+        "parameters": [{ "name": "invoice_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/invoices/{invoice_id}/cancel": {
+      "post": {
+        "operationId": "cancel_invoice",
+        "summary": "Cancel a sent invoice",
+        "parameters": [{ "name": "invoice_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/invoices/{invoice_id}/remind": {
+      "post": {
+        "operationId": "remind_invoice",
+        "summary": "Send a reminder for an unpaid invoice",
+        "parameters": [{ "name": "invoice_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/payments/{payment_id}/capture": {
+      "post": {
+        "operationId": "capture_payment",
+        "summary": "Capture an authorized payment",
+        "parameters": [{ "name": "payment_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/payments/{payment_id}/refund": {
+      "post": {
+        "operationId": "refund_payment",
+        "summary": "Refund a captured payment",
+        "parameters": [{ "name": "payment_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "schema": {
+          "type": "object", "properties": { "amount": { "type": "number" } } } } } }
+      }
+    },
+    "/payments/{payment_id}": {
+      "get": {
+        "operationId": "get_payment",
+        "summary": "Get a payment",
+        "parameters": [{ "name": "payment_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/payments": {
+      "get": { "operationId": "list_payments", "summary": "List payments" }
+    },
+    "/disputes": {
+      "get": {
+        "operationId": "list_disputes",
+        "summary": "List disputes",
+        "parameters": [{ "name": "status", "in": "query", "schema": { "type": "string" } }]
+      },
+      "post": {
+        "operationId": "open_dispute",
+        "summary": "Open a dispute on a transaction",
+        "requestBody": { "content": { "application/json": { "schema": {
+          "type": "object",
+          "properties": { "transaction_id": { "type": "string" }, "reason": { "type": "string" } },
+          "required": ["transaction_id", "reason"]
+        } } } }
+      }
+    },
+    "/disputes/{dispute_id}": {
+      "get": {
+        "operationId": "get_dispute",
+        "summary": "Get a dispute",
+        "parameters": [{ "name": "dispute_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/disputes/{dispute_id}/close": {
+      "post": {
+        "operationId": "close_dispute",
+        "summary": "Close a dispute",
+        "parameters": [{ "name": "dispute_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/disputes/{dispute_id}/escalate": {
+      "post": {
+        "operationId": "escalate_dispute",
+        "summary": "Escalate a dispute to a claim",
+        "parameters": [{ "name": "dispute_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/disputes/{dispute_id}/evidence": {
+      "post": {
+        "operationId": "provide_dispute_evidence",
+        "summary": "Provide evidence for a dispute",
+        "parameters": [{ "name": "dispute_id", "in": "path", "required": true, "schema": { "type": "string" } }],
+        "requestBody": { "content": { "application/json": { "schema": {
+          "type": "object", "properties": { "note": { "type": "string" } } } } } }
+      }
+    },
+    "/transactions": {
+      "get": {
+        "operationId": "list_transactions",
+        "summary": "List transactions in a date range",
+        "parameters": [
+          { "name": "start_date", "in": "query", "schema": { "type": "string" } },
+          { "name": "end_date", "in": "query", "schema": { "type": "string" } }
+        ]
+      }
+    },
+    "/transactions/{transaction_id}": {
+      "get": {
+        "operationId": "get_transaction",
+        "summary": "Get a transaction",
+        "parameters": [{ "name": "transaction_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/reports/sales-volume": {
+      "get": {
+        "operationId": "sales_volume_report",
+        "summary": "Sales volume report for a period",
+        "parameters": [
+          { "name": "start_date", "in": "query", "schema": { "type": "string" } },
+          { "name": "end_date", "in": "query", "schema": { "type": "string" } }
+        ]
+      }
+    },
+    "/reports/transaction-summary": {
+      "get": {
+        "operationId": "transaction_summary_report",
+        "summary": "Transaction summary report",
+        "parameters": [{ "name": "period", "in": "query", "schema": { "type": "string" } }]
+      }
+    },
+    "/payouts": {
+      "post": {
+        "operationId": "create_payout",
+        "summary": "Create a payout to a recipient",
+        "requestBody": { "content": { "application/json": { "schema": {
+          "type": "object",
+          "properties": { "amount": { "type": "number" }, "recipient": { "type": "string" } },
+          "required": ["amount", "recipient"]
+        } } } }
+      }
+    },
+    "/payouts/{payout_id}": {
+      "get": {
+        "operationId": "get_payout",
+        "summary": "Get a payout",
+        "parameters": [{ "name": "payout_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    },
+    "/payouts/{payout_id}/cancel": {
+      "post": {
+        "operationId": "cancel_payout",
+        "summary": "Cancel a pending payout",
+        "parameters": [{ "name": "payout_id", "in": "path", "required": true, "schema": { "type": "string" } }]
+      }
+    }
+  }
+}

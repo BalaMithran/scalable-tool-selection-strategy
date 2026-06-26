@@ -1,0 +1,99 @@
+# Hand-written gold set (utterance -> expected PayPal/system operation_id[s]).
+# Authored independently of the enrichment LLM to avoid shared-bias leakage.
+
+- utterance: "send a $50 invoice to john@example.com"
+  expected: [create_invoice, send_invoice]
+  capability: invoicing
+- utterance: "bill alice 200 dollars"
+  expected: [create_invoice]
+  capability: invoicing
+- utterance: "create a draft invoice for 75 usd to bob@shop.com"
+  expected: [create_invoice]
+  capability: invoicing
+- utterance: "email the invoice to the customer now"
+  expected: [send_invoice]
+  capability: invoicing
+- utterance: "cancel invoice INV-1001"
+  expected: [cancel_invoice]
+  capability: invoicing
+- utterance: "show me invoice INV-1001"
+  expected: [get_invoice]
+  capability: invoicing
+- utterance: "list all my unpaid invoices"
+  expected: [list_invoices]
+  capability: invoicing
+- utterance: "remind the customer about the overdue invoice"
+  expected: [remind_invoice]
+  capability: invoicing
+- utterance: "change the amount on invoice INV-22 to 99"
+  expected: [update_invoice]
+  capability: invoicing
+- utterance: "delete that draft invoice"
+  expected: [delete_invoice]
+  capability: invoicing
+- utterance: "refund 30 dollars on payment PAY-9"
+  expected: [refund_payment]
+  capability: payments
+- utterance: "give the customer their money back for payment PAY-9"
+  expected: [refund_payment]
+  capability: payments
+- utterance: "capture the authorized payment PAY-7"
+  expected: [capture_payment]
+  capability: payments
+- utterance: "look up payment PAY-7"
+  expected: [get_payment]
+  capability: payments
+- utterance: "list recent payments"
+  expected: [list_payments]
+  capability: payments
+- utterance: "is there an open dispute for user_123?"
+  expected: [list_disputes]
+  capability: disputes
+- utterance: "show me dispute DSP-5"
+  expected: [get_dispute]
+  capability: disputes
+- utterance: "open a dispute on transaction TXN-3 for item not received"
+  expected: [open_dispute]
+  capability: disputes
+- utterance: "close the dispute DSP-5"
+  expected: [close_dispute]
+  capability: disputes
+- utterance: "escalate dispute DSP-5 to a claim"
+  expected: [escalate_dispute]
+  capability: disputes
+- utterance: "upload evidence for dispute DSP-5"
+  expected: [provide_dispute_evidence]
+  capability: disputes
+- utterance: "what was my sales volume last month?"
+  expected: [sales_volume_report]
+  capability: reporting
+- utterance: "give me a transaction summary for this quarter"
+  expected: [transaction_summary_report]
+  capability: reporting
+- utterance: "list my transactions from january"
+  expected: [list_transactions]
+  capability: transactions
+- utterance: "show transaction TXN-3"
+  expected: [get_transaction]
+  capability: transactions
+- utterance: "pay out 500 to contractor@work.com"
+  expected: [create_payout]
+  capability: payouts
+- utterance: "check the status of payout PO-2"
+  expected: [get_payout]
+  capability: payouts
+- utterance: "cancel the pending payout PO-2"
+  expected: [cancel_payout]
+  capability: payouts
+- utterance: "what are your transaction fees?"
+  expected: [knowledge_retrieval]
+  capability: knowledge
+- utterance: "how long do refunds take?"
+  expected: [knowledge_retrieval]
+  capability: knowledge
+- utterance: "what happened in my last request?"
+  expected: [system_search]
+  capability: system
+- utterance: "did my last action fail?"
+  expected: [system_search]
+  capability: system
